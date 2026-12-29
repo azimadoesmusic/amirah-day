@@ -1,0 +1,2252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Amirah ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --cream: #fff9f3;
+    --pink: #f5d9d8;
+    --pink-dark: #d99da5;
+    --wine: #743d4a;
+    --brown: #765b55;
+    --gold: #c6a16b;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--wine);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.serif {
+    font-family: 'Playfair Display', serif;
+}
+
+.small-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+}
+
+.script-title {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;
+}
+
+/* =====================================
+   PROGRESS BAR
+===================================== */
+
+.progress-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    z-index: 3000;
+    background: #eadbd5;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 20%;
+    background: linear-gradient(
+        90deg,
+        #d99da5,
+        #c6a16b
+    );
+    transition: width .6s ease;
+}
+
+/* =====================================
+   PAGE STRUCTURE
+===================================== */
+
+.page {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 65px 22px 100px;
+    position: relative;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+}
+
+.page.active {
+    display: flex;
+}
+
+.page.flip-out-next {
+    display: flex;
+    transform-origin: left center;
+    animation: bookFlipOutNext .65s ease-in forwards;
+    pointer-events: none;
+}
+
+.page.flip-in-next {
+    display: flex;
+    transform-origin: right center;
+    animation: bookFlipInNext .75s ease-out forwards;
+}
+
+.page.flip-out-prev {
+    display: flex;
+    transform-origin: right center;
+    animation: bookFlipOutPrev .65s ease-in forwards;
+    pointer-events: none;
+}
+
+.page.flip-in-prev {
+    display: flex;
+    transform-origin: left center;
+    animation: bookFlipInPrev .75s ease-out forwards;
+}
+
+@keyframes bookFlipOutNext {
+    from {
+        transform: perspective(1600px) rotateY(0);
+        opacity: 1;
+    }
+    to {
+        transform: perspective(1600px) rotateY(-85deg);
+        opacity: 0;
+    }
+}
+
+@keyframes bookFlipInNext {
+    from {
+        transform: perspective(1600px) rotateY(85deg);
+        opacity: 0;
+    }
+    to {
+        transform: perspective(1600px) rotateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes bookFlipOutPrev {
+    from {
+        transform: perspective(1600px) rotateY(0);
+        opacity: 1;
+    }
+    to {
+        transform: perspective(1600px) rotateY(85deg);
+        opacity: 0;
+    }
+}
+
+@keyframes bookFlipInPrev {
+    from {
+        transform: perspective(1600px) rotateY(-85deg);
+        opacity: 0;
+    }
+    to {
+        transform: perspective(1600px) rotateY(0);
+        opacity: 1;
+    }
+}
+
+/* =====================================
+   GENERAL BUTTONS
+===================================== */
+
+.primary-btn {
+    border: none;
+    background: var(--wine);
+    color: white;
+    padding: 15px 27px;
+    border-radius: 40px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    box-shadow: 0 8px 22px #743d4a25;
+    transition: .3s ease;
+}
+
+.primary-btn:hover {
+    transform: translateY(-3px);
+    background: #925464;
+    box-shadow: 0 12px 28px #743d4a35;
+}
+
+.secondary-btn {
+    border: 1px solid #d8b8b4;
+    background: transparent;
+    color: var(--wine);
+    padding: 13px 22px;
+    border-radius: 40px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    transition: .3s ease;
+}
+
+.secondary-btn:hover {
+    background: #f5e4e1;
+}
+
+/* =====================================
+   PAGE 1 - ENVELOPE
+===================================== */
+
+#page1 {
+    background:
+        radial-gradient(circle at 20% 20%, #fce8e5 0, transparent 35%),
+        radial-gradient(circle at 80% 80%, #f5e5d4 0, transparent 35%),
+        var(--cream);
+}
+
+.envelope-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    animation: envelopeIntro 1.2s ease both;
+}
+
+@keyframes envelopeIntro {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.mail-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+}
+
+.envelope {
+    width: 245px;
+    height: 165px;
+    position: relative;
+    background: #e7c4bd;
+    border-radius: 5px;
+    box-shadow: 0 18px 40px #805c5330;
+    cursor: pointer;
+    transition: transform .4s ease;
+}
+
+.envelope:hover {
+    transform: translateY(-6px) rotate(-1deg);
+}
+
+.envelope-body {
+    position: absolute;
+    inset: 0;
+    background: #e9c9c1;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.envelope-body::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    border-left: 122px solid #dfb8b1;
+    border-top: 82px solid transparent;
+    border-bottom: 0 solid transparent;
+    z-index: 2;
+}
+
+.envelope-body::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    border-right: 122px solid #e5c0b9;
+    border-top: 82px solid transparent;
+    border-bottom: 0 solid transparent;
+    z-index: 2;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 122px solid transparent;
+    border-right: 123px solid transparent;
+    border-top: 95px solid #d8aaa5;
+    transform-origin: top center;
+    transition: transform .8s ease;
+    z-index: 4;
+}
+
+.envelope.opened .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope-heart {
+    position: absolute;
+    z-index: 5;
+    top: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 28px;
+    color: white;
+    text-shadow: 0 2px 5px #a76a6a55;
+}
+
+.envelope.opened .envelope-heart {
+    opacity: 0;
+    transition: opacity .3s;
+}
+
+.envelope-note {
+    position: absolute;
+    width: 190px;
+    height: 125px;
+    background: #fffaf4;
+    top: 18px;
+    left: 28px;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 19px;
+    color: var(--wine);
+}
+
+.open-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-style: italic;
+    margin-top: 5px;
+}
+
+.page-one-subtitle {
+    font-size: 12px;
+    color: #987d76;
+    max-width: 260px;
+    line-height: 1.8;
+}
+
+/* =====================================
+   PAGE 2 - MAIN PHOTO
+===================================== */
+
+#page2 {
+    background:
+        radial-gradient(circle at 10% 20%, #fce7e3, transparent 35%),
+        var(--cream);
+}
+
+.page-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 8vw, 49px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin: 12px 0;
+}
+
+.photo-frame {
+    width: min(275px, 75vw);
+    padding: 11px 11px 38px;
+    background: white;
+    box-shadow: 0 15px 40px #6d44441c;
+    transform: rotate(-3deg);
+    margin: 25px 0 32px;
+    animation: photoFloat 5s ease-in-out infinite;
+    will-change: transform;
+}
+
+.photo-frame img {
+    display: block;
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+@keyframes photoFloat {
+    0%, 100% {
+        transform: rotate(-3deg) translateY(0);
+    }
+
+    50% {
+        transform: rotate(-1deg) translateY(-8px);
+    }
+}
+
+.photo-caption {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    margin-top: 12px;
+    color: #a27e76;
+}
+
+.birthday-message {
+    max-width: 340px;
+    line-height: 1.9;
+    font-size: 13px;
+    color: #8c716b;
+    margin: 10px auto 25px;
+}
+
+.birthday-message strong {
+    color: var(--wine);
+}
+
+/* =====================================
+   PAGE 3 - SCRAPBOOK
+===================================== */
+
+#page3 {
+    background:
+        radial-gradient(circle at 90% 10%, #f8e7e1, transparent 35%),
+        var(--cream);
+}
+
+.scrapbook-intro {
+    max-width: 330px;
+    color: #947a73;
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 5px auto 25px;
+}
+
+.scrapbook-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 16px;
+    width: min(100%, 430px);
+    margin: 0 auto;
+    padding: 12px 4px 25px;
+    perspective: 1000px;
+}
+
+.polaroid {
+    background: white;
+    padding: 9px 9px 32px;
+    box-shadow: 0 10px 25px #5a3a351b;
+    position: relative;
+    opacity: 0;
+    will-change: transform;
+}
+
+
+.polaroid:nth-child(1) {
+    transform: rotate(-5deg);
+    animation:
+        polaroidIn 1s ease .2s forwards,
+        floatOne 3.5s ease-in-out 1.2s infinite;
+}
+
+.polaroid:nth-child(2) {
+    transform: rotate(4deg);
+    animation:
+        polaroidIn 1s ease .4s forwards,
+        floatTwo 3.8s ease-in-out 1.4s infinite;
+}
+
+.polaroid:nth-child(3) {
+    transform: rotate(3deg);
+    animation:
+        polaroidIn 1s ease .6s forwards,
+        floatThree 3.6s ease-in-out 1.6s infinite;
+}
+
+.polaroid:nth-child(4) {
+    transform: rotate(-4deg);
+    animation:
+        polaroidIn 1s ease .8s forwards,
+        floatFour 3.9s ease-in-out 1.8s infinite;
+}
+
+
+@keyframes polaroidIn {
+    from {
+        opacity: 0;
+        translate: 0 35px;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes floatOne {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -9px; }
+}
+
+@keyframes floatTwo {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 7px; }
+}
+
+@keyframes floatThree {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -7px; }
+}
+
+@keyframes floatFour {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 9px; }
+}
+
+.polaroid img {
+    width: 100%;
+    aspect-ratio: 1 / 1.08;
+    object-fit: cover;
+    display: block;
+    background: #f1e5df;
+}
+
+.polaroid-caption {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 11px;
+    margin-top: 12px;
+    color: #8e6c67;
+}
+
+.polaroid:hover {
+    z-index: 5;
+    box-shadow: 0 18px 35px #5a3a3530;
+    transition: box-shadow .3s ease;
+}
+
+.scrapbook-quote {
+    max-width: 330px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 19px;
+    line-height: 1.6;
+    margin: 15px auto 20px;
+    color: #9c7375;
+}
+
+/* =====================================
+   PAGE 4 - LOVE LETTER
+===================================== */
+
+#page4 {
+    background:
+        radial-gradient(circle at 80% 10%, #f8e5e1, transparent 35%),
+        var(--cream);
+}
+
+.letter-card {
+    width: min(100%, 430px);
+    background: #fffdf9;
+    padding: 35px 27px;
+    text-align: left;
+    box-shadow: 0 15px 45px #815c4c12;
+    border: 1px solid #f0e4da;
+    position: relative;
+    transform: rotate(-.5deg);
+}
+
+.letter-card::before {
+    content: "♡";
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    font-size: 27px;
+    color: #d8a3a3;
+}
+
+.letter-title {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 28px;
+    margin-bottom: 22px;
+}
+
+.letter-body {
+    font-size: 12px;
+    line-height: 2;
+    color: #806c66;
+}
+
+.letter-body p {
+    margin-bottom: 15px;
+}
+
+.letter-signature {
+    margin-top: 24px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--wine);
+}
+
+/* =====================================
+   PAGE 5 - DINNER REVEAL
+===================================== */
+
+#page5 {
+    background:
+        radial-gradient(circle at 50% 15%, #f7e2df, transparent 40%),
+        linear-gradient(180deg, #fff9f3, #f9eae5);
+}
+
+.dinner-card {
+    width: min(100%, 390px);
+    padding: 35px 25px;
+    background: #fffdf9;
+    border: 1px solid #ead8ce;
+    box-shadow: 0 15px 45px #805b4c18;
+    position: relative;
+}
+
+.dinner-card::before,
+.dinner-card::after {
+    content: "✦";
+    position: absolute;
+    color: var(--gold);
+    font-size: 20px;
+}
+
+.dinner-card::before {
+    top: 15px;
+    left: 18px;
+}
+
+.dinner-card::after {
+    bottom: 15px;
+    right: 18px;
+}
+
+.dinner-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-style: italic;
+    font-weight: 400;
+    margin: 15px 0;
+}
+
+.dinner-place {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    margin: 20px 0 5px;
+}
+
+.dinner-location {
+    font-size: 12px;
+    color: #9a8079;
+}
+
+.dinner-divider {
+    width: 55px;
+    height: 1px;
+    background: var(--gold);
+    margin: 25px auto;
+}
+
+.dinner-details {
+    display: grid;
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.detail-label {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.detail-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+}
+
+.pickup-note {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: #9b7473;
+    margin: 22px 0;
+}
+
+.dress-code {
+    background: #f9efea;
+    padding: 15px;
+    margin-top: 20px;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.closing-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-top: 25px;
+    color: #9b7473;
+}
+
+/* =====================================
+   NAVIGATION
+===================================== */
+
+.page-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+    position: relative;
+    z-index: 10;
+}
+
+.nav-button {
+    border: 1px solid #d9b9b5;
+    background: #fffaf6;
+    color: var(--wine);
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    transition: .3s;
+}
+
+.nav-button:hover {
+    background: #f4e3df;
+    transform: translateY(-2px);
+}
+
+.nav-button:disabled {
+    opacity: .3;
+    cursor: not-allowed;
+}
+
+.page-counter {
+    font-size: 10px;
+    color: #ad928b;
+    letter-spacing: 2px;
+}
+
+/* =====================================
+   MUSIC BUTTON
+===================================== */
+
+.music-button {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 3000;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: var(--wine);
+    color: white;
+    font-size: 19px;
+    box-shadow: 0 5px 20px #743d4a40;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.music-button.playing {
+    animation: musicPulse 2s infinite;
+}
+
+@keyframes musicPulse {
+    0%, 100% {
+        box-shadow: 0 5px 20px #743d4a40;
+    }
+    50% {
+        box-shadow: 0 5px 30px #d99da580;
+    }
+}
+
+/* =====================================
+   CONFETTI
+===================================== */
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    z-index: 2500;
+    pointer-events: none;
+    animation: confettiFall var(--fall-time, 3s) linear forwards;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translate3d(0, -10px, 0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translate3d(var(--drift, 40px), 110vh, 0) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* =====================================
+   LOVE ATMOSPHERE
+===================================== */
+
+.love-float {
+    position: fixed;
+    bottom: -50px;
+    z-index: 1000;
+    pointer-events: none;
+    font-size: var(--heart-size, 20px);
+    opacity: 0;
+    animation: loveRise var(--duration, 7s) ease-in forwards;
+    filter: drop-shadow(0 3px 5px #d98b9b40);
+}
+
+@keyframes loveRise {
+    0% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(.6);
+        opacity: 0;
+    }
+    15% {
+        opacity: .8;
+    }
+    50% {
+        transform: translate3d(35px, -50vh, 0) rotate(20deg) scale(1);
+    }
+    85% {
+        opacity: .7;
+    }
+    100% {
+        transform: translate3d(-20px, -110vh, 0) rotate(-25deg) scale(.8);
+        opacity: 0;
+    }
+}
+
+.love-burst {
+    position: fixed;
+    z-index: 2600;
+    pointer-events: none;
+    font-size: 23px;
+    animation: heartBurst 1.5s cubic-bezier(.15,.7,.3,1) forwards;
+}
+
+@keyframes heartBurst {
+    0% {
+        transform: translate(0, 0) scale(.3) rotate(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--dx), var(--dy)) scale(1.3) rotate(var(--rotation));
+        opacity: 0;
+    }
+}
+
+.love-sparkle {
+    position: fixed;
+    z-index: 999;
+    pointer-events: none;
+    color: #d6a6a2;
+    animation: sparkle 2s ease-in-out forwards;
+}
+
+@keyframes sparkle {
+    0% {
+        opacity: 0;
+        transform: scale(.2) rotate(0);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.4) rotate(90deg);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(.2) rotate(180deg);
+    }
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 380px) {
+    .scrapbook-grid {
+        gap: 20px 12px;
+    }
+
+    .polaroid {
+        padding: 7px 7px 27px;
+    }
+
+    .polaroid-caption {
+        font-size: 9px;
+    }
+
+    .letter-card {
+        padding: 30px 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .love-float,
+    .love-burst,
+    .love-sparkle {
+        animation-duration: .01ms !important;
+    }
+}
+
+
+/* CONTINUOUS LOVE & CONFETTI */
+.ambient-heart {
+    position: fixed;
+    top: -40px;
+    z-index: 1800;
+    pointer-events: none;
+    animation: ambientHeartFall var(--duration) linear forwards;
+    opacity: 0;
+    filter: drop-shadow(0 2px 4px #d99da550);
+}
+
+@keyframes ambientHeartFall {
+    0% {
+        transform: translate3d(0, -20px, 0) rotate(0deg);
+        opacity: 0;
+    }
+    12% {
+        opacity: .8;
+    }
+    85% {
+        opacity: .7;
+    }
+    100% {
+        transform: translate3d(var(--drift), 110vh, 0) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.ambient-confetti {
+    position: fixed;
+    top: -15px;
+    z-index: 1700;
+    pointer-events: none;
+    animation: ambientConfettiFall var(--duration) linear forwards;
+}
+
+@keyframes ambientConfettiFall {
+    0% {
+        transform: translate3d(0, -10px, 0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: .85;
+    }
+    90% {
+        opacity: .8;
+    }
+    100% {
+        transform: translate3d(var(--drift), 110vh, 0) rotate(600deg);
+        opacity: 0;
+    }
+}
+
+
+/* =====================================
+   MINIMALIST ENVELOPE - NO FOLD LINES
+===================================== */
+
+.envelope {
+    width: 280px;
+    height: 185px;
+    background: #fff;
+    border: none;
+    border-radius: 3px;
+    box-shadow:
+        0 20px 45px #76534b20,
+        0 3px 10px #76534b10;
+    overflow: hidden;
+}
+
+.envelope-body {
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #fcfbf9
+    );
+}
+
+.envelope-side,
+.envelope-bottom {
+    display: none;
+}
+
+/* Smooth, seamless front surface */
+.envelope-flap {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    clip-path: none;
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #faf9f7
+    );
+    border: none;
+    box-shadow: none;
+    z-index: 5;
+}
+
+/* Hidden letter behind the envelope */
+.envelope-note {
+    z-index: 1;
+    background: #fffaf4;
+}
+
+/* Burgundy wax seal */
+.wax-seal {
+    z-index: 6;
+    width: 78px;
+    height: 78px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Open animation */
+.envelope.opened .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.opened .wax-seal {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.5);
+}
+
+
+/* =====================================
+   REALISTIC WHITE SEALED ENVELOPE
+===================================== */
+
+.envelope {
+    width: min(310px, 82vw);
+    height: 205px;
+    position: relative;
+    background: #fff;
+    border: none;
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow:
+        0 18px 40px rgba(75, 50, 40, .16),
+        0 3px 8px rgba(75, 50, 40, .08);
+    cursor: pointer;
+    transition: transform .4s ease;
+}
+
+.envelope:hover {
+    transform: translateY(-5px);
+}
+
+.envelope-note {
+    position: absolute;
+    width: 85%;
+    height: 85%;
+    top: 5%;
+    left: 7.5%;
+    background: #fffaf5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: #743d4a;
+    z-index: 1;
+}
+
+.envelope-body {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        145deg,
+        #ffffff 0%,
+        #fdfdfc 70%,
+        #f5f3f1 100%
+    );
+    z-index: 2;
+}
+
+.envelope-side {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+}
+
+.envelope-side.left {
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #f3f2f0
+    );
+    clip-path: polygon(0 0, 53% 53%, 0 100%);
+}
+
+.envelope-side.right {
+    background: linear-gradient(
+        225deg,
+        #ffffff,
+        #f0efed
+    );
+    clip-path: polygon(100% 0, 47% 53%, 100% 100%);
+}
+
+.envelope-bottom {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    background: linear-gradient(
+        0deg,
+        #eeecea,
+        #ffffff 75%
+    );
+    clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        160deg,
+        #ffffff 15%,
+        #f8f8f7 100%
+    );
+    clip-path: polygon(0 0, 100% 0, 50% 58%);
+    transform-origin: top center;
+    transition: transform .8s ease;
+    z-index: 5;
+    backface-visibility: visible;
+}
+
+/* BIG BURGUNDY WAX SEAL */
+
+.wax-seal {
+    position: absolute;
+    width: 88px;
+    height: 88px;
+    left: 50%;
+    top: 52%;
+    transform: translate(-50%, -50%);
+    z-index: 6;
+
+    border-radius: 45% 55% 48% 52% /
+                 52% 45% 55% 48%;
+
+    background:
+        radial-gradient(
+            circle at 35% 25%,
+            #e34a55 0%,
+            #b90020 45%,
+            #780014 100%
+        );
+
+    border: 3px solid #a4001c;
+
+    box-shadow:
+        0 7px 12px rgba(40, 0, 10, .3),
+        inset 0 3px 6px rgba(255, 180, 180, .5),
+        inset 0 -5px 8px rgba(50, 0, 10, .5);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    color: #f5b8b8;
+
+    transition:
+        opacity .4s ease,
+        transform .5s ease;
+}
+
+.wax-seal::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 2px solid rgba(255, 190, 190, .45);
+    border-radius: 50%;
+}
+
+.wax-seal span {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    line-height: 1;
+    font-weight: 600;
+    text-shadow: 0 2px 3px #50000e;
+}
+
+.wax-seal small {
+    font-size: 11px;
+    margin-top: 2px;
+}
+
+.envelope.opened .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.opened .wax-seal {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.5);
+}
+
+
+/* FIX: STABLE WAX SEAL LETTER */
+
+.wax-seal {
+    animation: none !important;
+    transition: none !important;
+    transform: translate(-50%, -50%) !important;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.wax-seal span {
+    display: block;
+    font-family: 'Playfair Display', serif !important;
+    font-size: 38px !important;
+    font-weight: 600 !important;
+    font-style: normal !important;
+    line-height: 1 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    color: #f5b8b8 !important;
+}
+
+.wax-seal small {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+}
+
+/* Seal disappears only when envelope opens */
+.envelope.opened .wax-seal {
+    opacity: 0 !important;
+    transform: translate(-50%, -50%) scale(.5) !important;
+    transition: opacity .4s ease, transform .4s ease !important;
+}
+
+/* Remove any leftover old heart */
+.envelope-heart {
+    display: none !important;
+}
+
+.wax-seal .seal-letter {
+    position: relative;
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 600;
+    line-height: 1;
+    color: #f5b8b8;
+    opacity: 1;
+    visibility: visible;
+    animation: none !important;
+    transition: none !important;
+    transform: translateZ(0);
+    text-shadow: 0 2px 3px #50000e;
+}
+
+.wax-seal .seal-letter {
+    position: relative;
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 600;
+    line-height: 1;
+    color: #f5b8b8;
+    opacity: 1;
+    visibility: visible;
+    animation: none !important;
+    transition: none !important;
+    transform: translateZ(0);
+    text-shadow: 0 2px 3px #50000e;
+}
+
+
+/* =====================================
+   FINAL STABLE WAX SEAL
+===================================== */
+
+.seal-stamp {
+    position: absolute;
+    width: 88px;
+    height: 88px;
+    top: 52%;
+    left: 50%;
+    z-index: 20;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 48%;
+    background: radial-gradient(
+        circle at 35% 25%,
+        #e34a55,
+        #b90020 50%,
+        #780014 100%
+    );
+
+    border: 3px solid #a4001c;
+
+    box-shadow:
+        0 7px 12px rgba(40, 0, 10, .3),
+        inset 0 3px 6px rgba(255, 180, 180, .4),
+        inset 0 -5px 8px rgba(50, 0, 10, .5);
+
+    transform: translate(-50%, -50%);
+    opacity: 1;
+    animation: none !important;
+}
+
+.seal-stamp::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 2px solid rgba(255, 190, 190, .45);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.seal-stamp span {
+    display: block;
+    position: relative;
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 600;
+    line-height: 1;
+    color: #f5b8b8;
+    text-shadow: 0 2px 3px #50000e;
+    animation: none !important;
+}
+
+.seal-stamp small {
+    position: relative;
+    font-size: 11px;
+    color: #f5b8b8;
+    animation: none !important;
+}
+
+.envelope.opened .seal-stamp {
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    transition: opacity .4s ease;
+}
+
+
+/* Keep the wax seal letter perfectly still */
+.seal-stamp,
+.seal-stamp span,
+.seal-stamp small {
+    animation: none !important;
+    -webkit-animation: none !important;
+}
+
+.seal-stamp span {
+    position: relative;
+    display: block;
+    transform: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+
+/* PAGE 4 - TIGHTER LETTER SPACING */
+
+#page4 {
+    justify-content: center;
+    gap: 0;
+}
+
+#page4 > .small-label {
+    margin-bottom: 35px;
+}
+
+#page4 .letter-card {
+    margin-top: 0;
+}
+
+#page4 .letter-title {
+    margin-top: 0;
+    margin-bottom: 22px;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- PROGRESS BAR -->
+<div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<!-- =====================================
+     PAGE 1 - OPEN ENVELOPE
+===================================== -->
+
+<section class="page active" id="page1">
+
+   
+<div class="envelope-wrapper">
+
+    <p class="mail-label">a little something for you</p>
+
+    <div class="envelope" id="envelope" onclick="openInvitation()">
+
+        <div class="envelope-note">
+            For my love ♡
+        </div>
+
+        <div class="envelope-body"></div>
+
+        <div class="envelope-side left"></div>
+        <div class="envelope-side right"></div>
+        <div class="envelope-bottom"></div>
+
+        <div class="envelope-flap"></div>
+
+        <div class="seal-stamp">
+            <span>A</span>
+            <small>♡</small>
+        </div>
+
+    </div>
+
+    <h1 class="open-text">you've got mail.</h1>
+
+    <p class="page-one-subtitle">
+        someone special has prepared a little surprise for you.
+    </p>
+
+    <button class="primary-btn" onclick="openInvitation()">
+        OPEN YOUR INVITATION ♡
+    </button>
+
+</div>
+
+
+</section>
+
+
+<!-- =====================================
+     PAGE 2 - BIRTHDAY GREETING
+===================================== -->
+
+<section class="page" id="page2">
+
+    <p class="small-label">A special day for someone special</p>
+
+    <h1 class="page-heading">
+        hello, my<br>
+        <span class="script-title">princess.</span>
+    </h1>
+
+    <div class="photo-frame">
+        <img src="assets/couple.jpg" alt="Our favorite picture">
+        <p class="photo-caption">my favorite place is next to you ♡</p>
+    </div>
+
+    <p class="birthday-message">
+        happy birthday, my love! ♡
+
+        <br><br>
+
+        another year of you being you,
+        and another year of me feeling grateful 
+        to have you in my life.
+
+        <br><br>
+
+        i hope this little surprise reminds you
+        how <strong>loved, appreciated, and special</strong>
+        you truly are.
+    </p>
+
+    <div class="page-navigation">
+        <button class="nav-button" onclick="showPage(1)">
+            PREVIOUS
+        </button>
+
+        <span class="page-counter">02 / 05</span>
+
+        <button class="nav-button" onclick="showPage(3)">
+            NEXT ♡
+        </button>
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     PAGE 3 - SCRAPBOOK MEMORIES
+===================================== -->
+
+<section class="page" id="page3">
+
+    <p class="small-label">little moments, big memories</p>
+
+    <h1 class="page-heading">
+        our little<br>
+        <span class="script-title">scrapbook.</span>
+    </h1>
+
+    <p class="scrapbook-intro">
+        a collection of little moments that
+        somehow became some of my favorite memories.
+    </p>
+
+    <div class="scrapbook-grid">
+
+        <div class="polaroid">
+            <img src="assets/memory-1.jpg" alt="Memory one">
+            <p class="polaroid-caption">
+                our early dates ❤︎
+            </p>
+        </div>
+
+        <div class="polaroid">
+            <img src="assets/memory-2.jpg" alt="Memory two">
+            <p class="polaroid-caption">
+                my sayang dan kangguru
+            </p>
+        </div>
+
+        <div class="polaroid">
+            <img src="assets/memory-3.jpg" alt="Memory three">
+            <p class="polaroid-caption">
+                that smile i always adore ( ˃̵ᴗ˂̵) ♡
+            </p>
+        </div>
+
+        <div class="polaroid">
+            <img src="assets/memory-4.jpg" alt="Memory four">
+            <p class="polaroid-caption">
+                more memories to come ┈➤
+            </p>
+        </div>
+
+    </div>
+
+    <p class="scrapbook-quote">
+        "if I could keep a moment forever,
+        i'd probably choose one with you."
+    </p>
+
+    <div class="page-navigation">
+        <button class="nav-button" onclick="showPage(2)">
+            PREVIOUS
+        </button>
+
+        <span class="page-counter">03 / 05</span>
+
+        <button class="nav-button" onclick="showPage(4)">
+            NEXT ♡
+        </button>
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     PAGE 4 - LOVE LETTER
+===================================== -->
+
+<section class="page" id="page4">
+
+    <p class="small-label">a letter from my heart</p>
+
+    <div class="letter-card">
+
+        <h2 class="letter-title">
+            my dearest Amirah, 
+        </h2>
+
+        <div class="letter-body">
+
+            <p>
+                i don't think i will ever get tired of
+                reminding you how much you mean to me.
+                and on your special day, i want you to
+                remember just how precious you are.
+            </p>
+
+            <p>
+                i know life hasn't always been easy.
+                we both have our own responsibilities,
+                our own worries, our own exhausting days.
+                sometimes things get overwhelming,
+                sometimes we get tired, and sometimes
+                the future feels like a lot to figure out.
+            </p>
+
+            <p>
+                but through all of that, i want you to know
+                that i see you. i see how hard you work,
+                how much effort you put into everything,
+                and how you keep going even when things
+                aren't easy.
+            </p>
+
+            <p>
+                i am proud of you, sayangku.
+                i hope you never forget that.
+            </p>
+
+            <p>
+                as we slowly prepare for the future
+                we have been dreaming about, i know
+                there will be more things to learn,
+                more challenges to face, and more
+                responsibilities waiting for us.
+            </p>
+
+            <p>
+                but i don't need everything to be perfect.
+                i just want us to keep choosing each other,
+                keep growing together, and keep finding
+                our way through life as a team.
+            </p>
+
+            <p>
+                i am excited for all the little things
+                waiting ahead of us. the ordinary mornings,
+                random conversations, silly jokes,
+                spontaneous dates, and all the memories
+                we haven't made yet.
+            </p>
+
+            <p>
+                terimakasih sudah menjadi bagian dari hidupku.
+                thank you for loving me, for staying,
+                and for being you.
+            </p>
+
+            <p>
+                i hope this new chapter brings you
+                more happiness, more peace, more courage,
+                and everything your heart has been wishing for.
+            </p>
+
+            <p>
+                whatever comes next, remember that
+                we're in this together.
+            </p>
+
+        </div>
+
+        <p class="letter-signature">
+            always yours,<br>
+            azima ♡
+        </p>
+
+    </div>
+
+    <div class="page-navigation">
+        <button class="nav-button" onclick="showPage(3)">
+            PREVIOUS
+        </button>
+
+        <span class="page-counter">04 / 05</span>
+
+        <button class="nav-button" onclick="showPage(5)">
+            ONE MORE THING ♡
+        </button>
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     PAGE 5 - DINNER SURPRISE
+===================================== -->
+
+<section class="page" id="page5">
+
+    <p class="small-label">and now, a little birthday surprise</p>
+
+    <h1 class="dinner-heading">
+        let's celebrate<br>
+        <span class="script-title">you.</span>
+    </h1>
+
+    <div class="dinner-card">
+
+        <p class="small-label">
+            You're invited to
+        </p>
+
+        <h2 class="dinner-place">
+            Gyu-Kaku  
+        </h2>
+
+        <p class="dinner-location">
+            📍 TSM Cibubur
+        </p>
+
+        <div class="dinner-divider"></div>
+
+        <div class="dinner-details">
+
+            <div>
+                <p class="detail-label">The date</p>
+                <p class="detail-value">
+                    📅 Saturday, 9 January 2027
+                </p>
+            </div>
+
+            <div>
+                <p class="detail-label">The time</p>
+                <p class="detail-value">
+                    🕖 07.00 AM
+                </p>
+            </div>
+
+            <div>
+                <p class="detail-label">The plan</p>
+                <p class="detail-value">
+                    a little date with your favorite person
+                </p>
+            </div>
+
+        </div>
+
+        <p class="pickup-note">
+            i'll pick you up, hehe ♡
+        </p>
+
+        <div class="dress-code">
+            <p class="detail-label">Dress code</p>
+            <strong>
+                your best shirt 👕 + raw denim jeans 👖
+            </strong>
+        </div>
+
+    </div>
+
+    <p class="closing-text">
+        love, azima ♡ <br>
+        
+    </p>
+
+    <div class="page-navigation">
+
+        <button class="nav-button" onclick="showPage(4)">
+            PREVIOUS
+        </button>
+
+        <span class="page-counter">05 / 05</span>
+
+        <button class="nav-button" onclick="celebrateAgain()">
+            CELEBRATE AGAIN ♥
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- MUSIC BUTTON -->
+
+<button class="music-button" id="musicButton" onclick="toggleMusic()">
+    ♫
+</button>
+
+<audio id="birthdayMusic" loop preload="auto">
+    <source src="assets/sal.mp3" type="audio/mpeg">
+</audio>
+
+
+<script>
+
+/* =====================================
+   GLOBAL VARIABLES
+===================================== */
+
+let currentPage = 1;
+let isTurningPage = false;
+let musicStarted = false;
+
+const progressBar = document.getElementById("progressBar");
+const birthdayMusic = document.getElementById("birthdayMusic");
+const musicButton = document.getElementById("musicButton");
+
+
+/* =====================================
+   OPEN INVITATION
+===================================== */
+
+function openInvitation() {
+
+    if (currentPage !== 1 || isTurningPage) return;
+
+    const envelope = document.getElementById("envelope");
+
+    envelope.classList.add("opened");
+
+    createLoveBurst();
+    createConfetti(45);
+
+    birthdayMusic.volume = 0.45;
+
+    birthdayMusic.play()
+        .then(() => {
+            musicStarted = true;
+            musicButton.style.display = "flex";
+            musicButton.classList.add("playing");
+        })
+        .catch(() => {
+            musicButton.style.display = "flex";
+        });
+
+    setTimeout(() => {
+        showPage(2);
+    }, 1100);
+
+}
+
+
+/* =====================================
+   PAGE NAVIGATION WITH BOOK FLIP
+===================================== */
+
+function showPage(pageNumber) {
+
+    if (isTurningPage) return;
+    if (pageNumber === currentPage) return;
+    if (pageNumber < 1 || pageNumber > 5) return;
+
+    isTurningPage = true;
+
+    const oldPage = document.getElementById("page" + currentPage);
+    const newPage = document.getElementById("page" + pageNumber);
+
+    const isNext = pageNumber > currentPage;
+
+    createLoveBurst();
+
+    if (pageNumber === 5) {
+        createConfetti(100);
+    } else {
+        createConfetti(35);
+    }
+
+    oldPage.classList.remove("active");
+
+    oldPage.classList.add(
+        isNext ? "flip-out-next" : "flip-out-prev"
+    );
+
+    newPage.classList.add(
+        isNext ? "flip-in-next" : "flip-in-prev"
+    );
+
+    currentPage = pageNumber;
+
+    progressBar.style.width = (pageNumber * 20) + "%";
+
+    if (pageNumber === 3 || pageNumber === 4) {
+        createConfetti(15);
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+    setTimeout(() => {
+
+        oldPage.classList.remove(
+            "flip-out-next",
+            "flip-out-prev"
+        );
+
+        newPage.classList.remove(
+            "flip-in-next",
+            "flip-in-prev"
+        );
+
+        newPage.classList.add("active");
+
+        isTurningPage = false;
+
+    }, 800);
+
+}
+
+
+/* =====================================
+   MUSIC CONTROL
+===================================== */
+
+function toggleMusic() {
+
+    if (birthdayMusic.paused) {
+
+        birthdayMusic.play();
+
+        musicButton.classList.add("playing");
+
+    } else {
+
+        birthdayMusic.pause();
+
+        musicButton.classList.remove("playing");
+
+    }
+
+}
+
+
+/* =====================================
+   CONFETTI GENERATOR
+===================================== */
+
+function createConfetti(amount = 35) {
+
+    const colors = [
+        "#d99da5",
+        "#e9c4bd",
+        "#c6a16b",
+        "#f2d7d0",
+        "#ffffff",
+        "#ad7180"
+    ];
+
+    for (let i = 0; i < amount; i++) {
+
+        const piece = document.createElement("div");
+
+        piece.className = "confetti";
+
+        const size = 5 + Math.random() * 8;
+
+        piece.style.left = Math.random() * 100 + "vw";
+
+        piece.style.width = size + "px";
+        piece.style.height = size * 1.5 + "px";
+
+        piece.style.backgroundColor =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        piece.style.borderRadius =
+            Math.random() > 0.5 ? "50%" : "2px";
+
+        piece.style.setProperty(
+            "--fall-time",
+            (2.5 + Math.random() * 3) + "s"
+        );
+
+        piece.style.setProperty(
+            "--drift",
+            (Math.random() * 180 - 90) + "px"
+        );
+
+        piece.style.animationDelay =
+            (Math.random() * 0.8) + "s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => {
+            piece.remove();
+        }, 6500);
+
+    }
+
+}
+
+
+/* =====================================
+   FLOATING HEARTS
+===================================== */
+
+const loveSymbols = [
+    "♡",
+    "♥",
+    "💕",
+    "💗",
+    "💖",
+    "✨"
+];
+
+function createFloatingLove() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "love-float";
+
+    heart.textContent =
+        loveSymbols[Math.floor(Math.random() * loveSymbols.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.setProperty(
+        "--heart-size",
+        (14 + Math.random() * 20) + "px"
+    );
+
+    heart.style.setProperty(
+        "--duration",
+        (6 + Math.random() * 5) + "s"
+    );
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 12000);
+
+}
+
+
+/* =====================================
+   HEART BURST
+===================================== */
+
+function createLoveBurst() {
+
+    const symbols = [
+        "♡",
+        "♥",
+        "💕",
+        "💗",
+        "✨"
+    ];
+
+    for (let i = 0; i < 22; i++) {
+
+        const heart = document.createElement("div");
+
+        heart.className = "love-burst";
+
+        heart.textContent =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+        heart.style.left = "50%";
+        heart.style.top = "50%";
+
+        const angle = Math.random() * Math.PI * 2;
+
+        const distance = 70 + Math.random() * 180;
+
+        heart.style.setProperty(
+            "--dx",
+            Math.cos(angle) * distance + "px"
+        );
+
+        heart.style.setProperty(
+            "--dy",
+            Math.sin(angle) * distance + "px"
+        );
+
+        heart.style.setProperty(
+            "--rotation",
+            (Math.random() * 180 - 90) + "deg"
+        );
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 1600);
+
+    }
+
+}
+
+
+/* =====================================
+   SPARKLE EFFECT
+===================================== */
+
+function createSparkles() {
+
+    const sparkle = document.createElement("div");
+
+    sparkle.className = "love-sparkle";
+
+    sparkle.textContent = "✦";
+
+    sparkle.style.left = Math.random() * 95 + "vw";
+
+    sparkle.style.top = Math.random() * 90 + "vh";
+
+    sparkle.style.fontSize =
+        (10 + Math.random() * 15) + "px";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => {
+        sparkle.remove();
+    }, 2200);
+
+}
+
+
+/* =====================================
+   CELEBRATION BUTTON
+===================================== */
+
+function celebrateAgain() {
+
+    createConfetti(120);
+
+    createLoveBurst();
+
+    for (let i = 0; i < 5; i++) {
+        setTimeout(createSparkles, i * 150);
+    }
+
+}
+
+
+/* =====================================
+   AUTOMATIC LOVE ATMOSPHERE
+===================================== */
+
+setInterval(createSparkles, 2800);
+
+
+/* =====================================
+   FIRST LOAD
+===================================== */
+
+window.addEventListener("load", () => {
+
+    progressBar.style.width = "20%";
+
+    setTimeout(() => {
+        createConfetti(18);
+    }, 700);
+
+});
+
+
+/* =====================================
+   CONTINUOUS LOVE & CONFETTI
+===================================== */
+
+function createAmbientHeart() {
+    const heart = document.createElement("div");
+    heart.className = "ambient-heart";
+
+    const hearts = ["♡", "♥", "💕", "💗", "💖"];
+    heart.textContent = hearts[
+        Math.floor(Math.random() * hearts.length)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (13 + Math.random() * 17) + "px";
+
+    heart.style.setProperty(
+        "--duration",
+        (7 + Math.random() * 5) + "s"
+    );
+
+    heart.style.setProperty(
+        "--drift",
+        (Math.random() * 120 - 60) + "px"
+    );
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 13000);
+}
+
+function createAmbientConfetti() {
+    const confetti = document.createElement("div");
+    confetti.className = "ambient-confetti";
+
+    const colors = [
+        "#d99da5",
+        "#e9c4bd",
+        "#c6a16b",
+        "#f2d7d0",
+        "#ffffff",
+        "#ad7180"
+    ];
+
+    const size = 4 + Math.random() * 6;
+
+    confetti.style.left = Math.random() * 100 + "vw";
+    confetti.style.width = size + "px";
+    confetti.style.height = size * 1.5 + "px";
+    confetti.style.backgroundColor =
+        colors[Math.floor(Math.random() * colors.length)];
+
+    confetti.style.borderRadius =
+        Math.random() > .5 ? "50%" : "2px";
+
+    confetti.style.setProperty(
+        "--duration",
+        (5 + Math.random() * 4) + "s"
+    );
+
+    confetti.style.setProperty(
+        "--drift",
+        (Math.random() * 150 - 75) + "px"
+    );
+
+    document.body.appendChild(confetti);
+
+    setTimeout(() => confetti.remove(), 10000);
+}
+
+/* Continuous animation on ALL pages */
+setInterval(createAmbientHeart, 1800);
+setInterval(createAmbientConfetti, 1000);
+
+
+
+</script>
+
+</body>
+</html>
